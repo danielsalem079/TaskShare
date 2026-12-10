@@ -75,3 +75,43 @@ def login_required(view):
             return redirect(url_for("login"))
         return view(*args, **kwargs)
     return wrapped_view
+
+@app.route("/register", methods=["GET", "POST"])
+def register():
+    """Create a new user account."""
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        if len(username) < 3:
+            flash("Usernames need at least 3 characters.")
+        elif len(password) < 6:
+            flash("Passwords need at least 6 characters.")
+        else:
+            try:
+                db = get_db()
+                db.execute(
+                    "INSERT INTO users (username, password_hash) VALUES (?, ?)",
+                    (username, generate_password_hash(password)))
+                db.commit()
+                flash("Account created. Log in to continue.")
+                return redirect(url_for("login"))
+            except sqlite3.IntegrityError:
+                flash("That username is taken. Try another.")
+    return render_template("auth.html", mode="register")
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login():
+    """Log an existing user in."""
+    if request.method == "POST":
+        username = request.form.get("username", "").strip()
+        password = request.form.get("password", "")
+        user = get_db().execute(
+            "SELECT * FROM users WHERE username = ?", (username,)).fetchone()
+        if user and check_password_hash(user["password_hash"], password):
+            session.clear()
+            session["user_id"] = user["id"]
+            session["username"] = user["username"]
+            return redirect(url_for("home"))
+        flash("Username or password is wrong.")
+    return render_template("auth.html", mode="login")
