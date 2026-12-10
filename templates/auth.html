@@ -1,0 +1,21 @@
+
+{% extends "base.html" %}
+{% block title %}{{ 'Create account' if mode == 'register' else 'Log in' }} · TaskShare{% endblock %}
+{% block content %}
+<section>
+  <h1>{{ 'Create an account' if mode == 'register' else 'Log in to your team board' }}</h1>
+  <form method="post">
+    <label for="username">Username</label>
+    <input id="username" name="username" required minlength="3" autocomplete="username">
+    <label for="password">Password</label>
+    <input id="password" name="password" type="password" required minlength="6"
+           autocomplete="{{ 'new-password' if mode == 'register' else 'current-password' }}">
+    <button type="submit">{{ 'Create account' if mode == 'register' else 'Log in' }}</button>
+  </form>
+  {% if mode == 'register' %}
+    <p>Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+  {% else %}
+    <p>New to the team? <a href="{{ url_for('register') }}">Create an account</a></p>
+  {% endif %}
+</section>
+{% endblock %}
