@@ -1,0 +1,4 @@
+taskshare.db
+__pycache__/
+*.pyc
+.venv/
