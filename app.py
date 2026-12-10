@@ -48,3 +48,13 @@ def init_db():
         );
     """)
     db.commit()
+
+def now():
+    """Current time as a readable string (stored in the database)."""
+    return datetime.now().strftime("%Y-%m-%d %H:%M")
+
+@app.route("/")
+def home():
+    """Temporary home page to check the app and database are working."""
+    return "TaskShare is running. Database ready."
+
