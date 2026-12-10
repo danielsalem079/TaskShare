@@ -58,3 +58,8 @@ def home():
     """Temporary home page to check the app and database are working."""
     return "TaskShare is running. Database ready."
 
+with app.app_context():
+    init_db()
+
+if __name__ == "__main__":
+    app.run(debug=True)
