@@ -23,3 +23,28 @@ def close_db(error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
+        
+def init_db():
+    """Create the tables if they do not exist yet."""
+    db = get_db()
+    db.executescript("""
+        CREATE TABLE IF NOT EXISTS users (
+            id            INTEGER PRIMARY KEY AUTOINCREMENT,
+            username      TEXT UNIQUE NOT NULL,
+            password_hash TEXT NOT NULL
+        );
+        CREATE TABLE IF NOT EXISTS tasks (
+            id          INTEGER PRIMARY KEY AUTOINCREMENT,
+            title       TEXT NOT NULL,
+            description TEXT,
+            status      TEXT NOT NULL DEFAULT 'To do',
+            priority    TEXT NOT NULL DEFAULT 'Medium',
+            due_date    TEXT,
+            assigned_to INTEGER REFERENCES users(id) ON DELETE SET NULL,
+            created_by  INTEGER NOT NULL REFERENCES users(id),
+            updated_by  INTEGER REFERENCES users(id),
+            created_at  TEXT NOT NULL,
+            updated_at  TEXT NOT NULL
+        );
+    """)
+    db.commit()
