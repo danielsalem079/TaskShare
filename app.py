@@ -115,6 +115,13 @@ def login():
             return redirect(url_for("home"))
         flash("Username or password is wrong.")
     return render_template("auth.html", mode="login")
+  
+
+@app.route("/logout")
+def logout():
+    """Log the current user out."""
+    session.clear()
+    return redirect(url_for("login"))
 
 @app.route("/")
 @login_required
