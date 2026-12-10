@@ -28,3 +28,10 @@ def get_db():
         g.db.row_factory = sqlite3.Row
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db
+
+@app.teardown_appcontext
+def close_db(error=None):
+    """Close the database connection at the end of every request."""
+    db = g.pop("db", None)
+    if db is not None:
+        db.close()
