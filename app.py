@@ -66,3 +66,12 @@ def now():
     """Current time as a readable string (stored in the database)."""
     return datetime.now().strftime("%Y-%m-%d %H:%M")
 
+def login_required(view):
+    """Decorator: send users to the login page if they are not logged in."""
+    @wraps(view)
+    def wrapped_view(*args, **kwargs):
+        if "user_id" not in session:
+            flash("Log in to see the task board.")
+            return redirect(url_for("login"))
+        return view(*args, **kwargs)
+    return wrapped_view
