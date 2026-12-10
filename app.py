@@ -1,5 +1,12 @@
-import os
-import sqlite3
-from datetime import datetime
+from flask import Flask
 
-from flask import Flask, g
+app = Flask(__name__)
+
+
+@app.route("/")
+def home():
+    return "TaskShare is running."
+
+
+if __name__ == "__main__":
+    app.run(debug=True)
