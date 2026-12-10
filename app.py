@@ -6,3 +6,7 @@ board. Every change records which user made it.
 
 Stack: Flask (backend), SQLite (storage).
 """
+import os
+import sqlite3
+from datetime import datetime
+from functools import wraps
