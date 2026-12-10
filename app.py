@@ -115,3 +115,16 @@ def login():
             return redirect(url_for("home"))
         flash("Username or password is wrong.")
     return render_template("auth.html", mode="login")
+
+@app.route("/")
+@login_required
+def home():
+    """Temporary home page: proves login works. Replaced by the board later."""
+    return render_template("base.html")
+
+
+with app.app_context():
+    init_db()
+
+if __name__ == "__main__":
+    app.run(debug=True)
