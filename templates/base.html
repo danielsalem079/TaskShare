@@ -6,3 +6,20 @@
   <title>{% block title %}TaskShare{% endblock %}</title>
 </head>
 <body>
+  <header>
+    <a href="{{ url_for('home') }}"><strong>TaskShare</strong></a>
+    {% if session.username %}
+      <span>Signed in as {{ session.username }}</span>
+      <a href="{{ url_for('logout') }}">Log out</a>
+    {% endif %}
+  </header>
+
+  <main>
+    {# Messages from flash() - errors and confirmations #}
+    {% with messages = get_flashed_messages() %}
+      {% for message in messages %}<p>{{ message }}</p>{% endfor %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+</body>
+</html>
