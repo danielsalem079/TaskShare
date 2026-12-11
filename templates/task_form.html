@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Add task · TaskShare{% endblock %}
+{% block content %}
+<section>
+  <h1>Add a task</h1>
+  <form method="post">
+    <label for="title">Title</label>
+    <input id="title" name="title" required maxlength="100" value="{{ task.title or '' }}">
+
+    <label for="description">Details</label>
+    <textarea id="description" name="description" rows="4">{{ task.description or '' }}</textarea>
+
+    <label for="status">Status</label>
+    <select id="status" name="status">
+      {% for s in statuses %}<option {% if s == task.status %}selected{% endif %}>{{ s }}</option>{% endfor %}
+    </select>
+
+    <label for="priority">Priority</label>
+    <select id="priority" name="priority">
+      {% for p in priorities %}<option {% if p == (task.priority or 'Medium') %}selected{% endif %}>{{ p }}</option>{% endfor %}
+    </select>
+
+    <label for="due_date">Due date</label>
+    <input id="due_date" name="due_date" type="date" value="{{ task.due_date or '' }}">
+
+    <label for="assigned_to">Assign to</label>
+    <select id="assigned_to" name="assigned_to">
+      <option value="">Nobody yet</option>
+      {% for u in users %}
+        <option value="{{ u.id }}" {% if task.assigned_to|string == u.id|string %}selected{% endif %}>{{ u.username }}</option>
+      {% endfor %}
+    </select>
+
+    <button type="submit">Add task</button>
+    <a href="{{ url_for('home') }}">Cancel</a>
+  </form>
+</section>
+{% endblock %}
