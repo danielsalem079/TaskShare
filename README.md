@@ -26,3 +26,19 @@ A system where multiple users can create, update, and manage shared tasks. The s
 - **Frontend:** Jinja2 templates (HTML)
 - **Database:** SQLite (`taskshare.db`, created automatically on first run)
 - **Version control:** Git + GitHub
+
+
+
+## Deployment (PythonAnywhere)
+https://daniel123213123.pythonanywhere.com/login
+
+The app is deployed on PythonAnywhere (free tier) at https://daniel123213123.pythonanywhere.com
+
+1. Downloaded the repository as a ZIP from GitHub and uploaded it to PythonAnywhere (Files tab).
+2. Unzipped it in a Bash console (`unzip`).
+3. Created a web app with **Manual configuration** and Python 3.13.
+4. Set the source code path to the unzipped project folder.
+5. Edited the WSGI file to add the project folder to the Python path, set a `SECRET_KEY` environment variable, and import `app` as `application`.
+6. Clicked **Reload**. The SQLite database is created automatically on first run and persists between restarts.
+
+To update the live site after a code change: upload a fresh ZIP, unzip it, and press **Reload** on the Web tab.
