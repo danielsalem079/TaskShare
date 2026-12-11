@@ -124,3 +124,30 @@ flowchart TD
     H --> M[Log out]
     M --> C
 ```
+Data model
+```mermaid
+erDiagram
+    USERS ||--o{ TASKS : creates
+    USERS ||--o{ TASKS : "is assigned"
+    USERS ||--o{ TASKS : "last edited"
+
+    USERS {
+        int id PK
+        text username
+        text password_hash
+    }
+
+    TASKS {
+        int id PK
+        text title
+        text description
+        text status
+        text priority
+        text due_date
+        int assigned_to FK
+        int created_by FK
+        int updated_by FK
+        text created_at
+        text updated_at
+    }
+```
