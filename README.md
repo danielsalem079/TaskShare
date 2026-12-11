@@ -42,3 +42,11 @@ The app is deployed on PythonAnywhere (free tier) at https://daniel123213123.pyt
 6. Clicked **Reload**. The SQLite database is created automatically on first run and persists between restarts.
 
 To update the live site after a code change: upload a fresh ZIP, unzip it, and press **Reload** on the Web tab.
+
+5. Target users
+User profile: Priya, student group project lead
+Age: 20, second-year computing student
+Context: Leads a group of four on a coursework project; members work at different times.
+Needs: One place everyone can see what needs doing, who is doing it and what is finished.
+Frustrations: Tasks get lost in group chats; nobody knows who changed what; people say work is “nearly done” with no evidence.
+Expectations: Quick to learn, works on her phone, no setup beyond making an account.
