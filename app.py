@@ -173,8 +173,48 @@ def validate_task_form(form):
 @app.route("/")
 @login_required
 def home():
-    """Temporary home page: proves login works. Replaced by the board later."""
-    return render_template("base.html")
+    """READ: show every shared task, grouped into status columns."""
+    tasks = get_db().execute("""
+        SELECT t.*, a.username AS assignee, u.username AS editor
+        FROM tasks t
+        LEFT JOIN users a ON t.assigned_to = a.id
+        LEFT JOIN users u ON t.updated_by  = u.id
+        ORDER BY CASE t.priority WHEN 'High' THEN 0
+                 WHEN 'Medium' THEN 1 ELSE 2 END,
+                 t.due_date IS NULL, t.due_date""").fetchall()
+
+    columns = {status: [] for status in VALID_STATUSES}
+    for task in tasks:
+        columns[task["status"]].append(task)
+    return render_template("board.html", columns=columns)
+
+
+@app.route("/tasks/new", methods=["GET", "POST"])
+@login_required
+def create_task():
+    """CREATE: add a new task to the shared board."""
+    if request.method == "POST":
+        data, errors = validate_task_form(request.form)
+        if not errors:
+            db = get_db()
+            db.execute("""
+                INSERT INTO tasks (title, description, status, priority,
+                    due_date, assigned_to, created_by, updated_by,
+                    created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                (data["title"], data["description"], data["status"],
+                 data["priority"], data["due_date"], data["assigned_to"],
+                 session["user_id"], session["user_id"], now(), now()))
+            db.commit()
+            flash("Task added.")
+            return redirect(url_for("home"))
+        for error in errors:
+            flash(error)
+        task = data
+    else:
+        task = {}
+    return render_template("task_form.html", task=task, users=get_all_users(),
+                           statuses=VALID_STATUSES, priorities=VALID_PRIORITIES)
 
 
 with app.app_context():
