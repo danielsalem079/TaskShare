@@ -50,3 +50,16 @@ Context: Leads a group of four on a coursework project; members work at differen
 Needs: One place everyone can see what needs doing, who is doing it and what is finished.
 Frustrations: Tasks get lost in group chats; nobody knows who changed what; people say work is “nearly done” with no evidence.
 Expectations: Quick to learn, works on her phone, no setup beyond making an account.
+
+## 6. Requirements
+
+### Functional requirements
+| ID | Requirement |
+|---|---|
+| FR1 | Users can register and log in with a username and password |
+| FR2 | Logged-in users can create a task with title, details, status, priority, due date and assignee |
+| FR3 | All logged-in users see the same shared board |
+| FR4 | Any user can edit a task or change its status |
+| FR5 | Only the creator of a task can delete it |
+| FR6 | The system records who last changed each task and when |
+
