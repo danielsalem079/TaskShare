@@ -72,7 +72,9 @@ Expectations: Quick to learn, works on her phone, no setup beyond making an acco
 | NFR4 | Maintainability: modular, commented code with consistent naming |
 
 8. Design
-+--------------------------------------------------------------+
+
+
+
 | TaskShare          Signed in as priya   [Add task]  Log out  |
 +--------------------------------------------------------------+
 | Team board                              Show only my tasks   |
