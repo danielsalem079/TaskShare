@@ -197,7 +197,8 @@ def home():
     columns = {status: [] for status in VALID_STATUSES}
     for task in tasks:
         columns[task["status"]].append(task)
-    return render_template("board.html", columns=columns)
+    return render_template("board.html", columns=columns,
+                           statuses=VALID_STATUSES)
 
 
 @app.route("/tasks/new", methods=["GET", "POST"])
