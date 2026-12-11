@@ -150,4 +150,11 @@ erDiagram
         text created_at
         text updated_at
     }
-```
+
+
+11. Team contribution
+Member	Main responsibilities	Board tasks completed	Commits
+Name	Daniel Salem		    All                     All
+Name	Kevin Roman		        0                       0
+I hate group work, The person who im working with somehow gets an extension but i dont so im stuck doing it all by myself while the other person doesn't worry anymore cause they have it due in the next 2 weeks, but i had to do this all by myself and i dont expect alot of marks cause this was abit last minute and i didnt have any help with the css part or to maximise marks in this assignment but the challenges were hard.
+
