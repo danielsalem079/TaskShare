@@ -127,6 +127,12 @@ def logout():
     """Log the current user out."""
     session.clear()
     return redirect(url_for("login"))
+  
+def get_all_users():
+    """List all users, used for the 'assign to' dropdown."""
+    return get_db().execute(
+        "SELECT id, username FROM users ORDER BY username").fetchall()
+
 
 @app.route("/")
 @login_required
