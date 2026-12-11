@@ -20,6 +20,11 @@ app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY", "dev-only-change-me")
 app.config["DATABASE"] = os.environ.get(
     "DATABASE", os.path.join(app.root_path, "taskshare.db"))
 
+VALID_STATUSES = ["To do", "In progress", "Done"]
+VALID_PRIORITIES = ["Low", "Medium", "High"]
+MAX_TITLE_LENGTH = 100
+
+
 
 def get_db():
     """Return one database connection per request, creating it if needed."""
