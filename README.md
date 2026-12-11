@@ -70,3 +70,49 @@ Expectations: Quick to learn, works on her phone, no setup beyond making an acco
 | NFR2 | Reliability: invalid input is rejected with a clear message, never a crash |
 | NFR3 | Usability: a new user can add their first task within a minute |
 | NFR4 | Maintainability: modular, commented code with consistent naming |
+
+8. Design
+Wireframe (board page)
++--------------------------------------------------------------+
+| TaskShare          Signed in as priya   [Add task]  Log out  |
++--------------------------------------------------------------+
+| Team board                              Show only my tasks   |
+| +----------------+ +----------------+ +----------------+     |
+| | To do       3  | | In progress  2 | | Done        4  |     |
+| | +------------+ | | +------------+ | | +------------+ |     |
+| | | Title      | | | | Title      | | | | Title      | |     |
+| | | Priority   | | | | Priority   | | | | ...        | |     |
+| | | Assigned   | | | | Assigned   | | | +------------+ |     |
+| | | [Move v] Edit Delete         | | |                |     |
+| | +------------+ | | +------------+ | |                |     |
+| +----------------+ +----------------+ +----------------+     |
++--------------------------------------------------------------+
+User flow
+
+Data model
+
+Pseudocode – create task
+FUNCTION create_task(form)
+    IF user not logged in THEN redirect to login
+    title ← trim(form.title)
+    IF title is empty OR length(title) > 100 THEN show error, return form
+    IF status NOT IN [To do, In progress, Done] THEN show error, return form
+    IF assigned user does not exist THEN show error, return form
+    INSERT task with created_by = current user, updated_by = current user, timestamps = now
+    show "Task added"
+    redirect to board
+END FUNCTION
+Pseudocode – delete task
+FUNCTION delete_task(task_id)
+    task ← find task by id
+    IF task does not exist THEN show "no longer exists"
+    ELSE IF task.created_by ≠ current user THEN show "Only <creator> can delete"
+    ELSE delete task, show "Task deleted"
+    redirect to board
+END FUNCTION
+How state and data are managed
+All shared data lives in SQLite; the server is the single source of truth.
+The board is rebuilt from the database on every page load, so each user sees other users’ changes as soon as they refresh.
+The logged-in user is held in a signed Flask session cookie (user_id, username).
+Every write records updated_by and updated_at, giving a simple audit trail.
+If a user acts on a task another user has deleted, the app shows a message instead of crashing.
