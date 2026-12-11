@@ -225,8 +225,76 @@ def create_task():
         task = data
     else:
         task = {}
-    return render_template("task_form.html", task=task, users=get_all_users(),
-                           statuses=VALID_STATUSES, priorities=VALID_PRIORITIES)
+    return render_template("task_form.html", task=task, mode="new",
+                           users=get_all_users(), statuses=VALID_STATUSES,
+                           priorities=VALID_PRIORITIES)
+
+
+@app.route("/tasks/<int:task_id>/edit", methods=["GET", "POST"])
+@login_required
+def edit_task(task_id):
+    """UPDATE: any team member can edit a shared task."""
+    task = get_task_or_none(task_id)
+    if task is None:
+        flash("That task no longer exists. Someone may have deleted it.")
+        return redirect(url_for("home"))
+
+    if request.method == "POST":
+        data, errors = validate_task_form(request.form)
+        if not errors:
+            db = get_db()
+            db.execute("""
+                UPDATE tasks SET title = ?, description = ?, status = ?,
+                    priority = ?, due_date = ?, assigned_to = ?,
+                    updated_by = ?, updated_at = ?
+                WHERE id = ?""",
+                (data["title"], data["description"], data["status"],
+                 data["priority"], data["due_date"], data["assigned_to"],
+                 session["user_id"], now(), task_id))
+            db.commit()
+            flash("Changes saved.")
+            return redirect(url_for("home"))
+        for error in errors:
+            flash(error)
+        task = {**dict(task), **data}
+    return render_template("task_form.html", task=task, mode="edit",
+                           users=get_all_users(), statuses=VALID_STATUSES,
+                           priorities=VALID_PRIORITIES)
+
+
+@app.route("/tasks/<int:task_id>/status", methods=["POST"])
+@login_required
+def update_status(task_id):
+    """UPDATE (quick): move a task to another column from the board."""
+    new_status = request.form.get("status")
+    if new_status not in VALID_STATUSES:
+        flash("Choose a valid status.")
+        return redirect(url_for("home"))
+    db = get_db()
+    result = db.execute(
+        "UPDATE tasks SET status = ?, updated_by = ?, updated_at = ? "
+        "WHERE id = ?", (new_status, session["user_id"], now(), task_id))
+    db.commit()
+    if result.rowcount == 0:
+        flash("That task no longer exists. Someone may have deleted it.")
+    return redirect(url_for("home"))
+
+
+@app.route("/tasks/<int:task_id>/delete", methods=["POST"])
+@login_required
+def delete_task(task_id):
+    """DELETE: only the person who created a task can delete it."""
+    task = get_task_or_none(task_id)
+    if task is None:
+        flash("That task no longer exists.")
+    elif task["created_by"] != session["user_id"]:
+        flash(f"Only {task['creator']} can delete this task.")
+    else:
+        db = get_db()
+        db.execute("DELETE FROM tasks WHERE id = ?", (task_id,))
+        db.commit()
+        flash("Task deleted.")
+    return redirect(url_for("home"))
 
 
 with app.app_context():
