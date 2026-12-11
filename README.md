@@ -19,3 +19,10 @@ A system where multiple users can create, update, and manage shared tasks. The s
 | Input validation with clear error messages | – | Done |
 | CSS styling | – | Planned |
 | Automated tests | – | Planned |
+
+## 2. Tech stack
+
+- **Backend:** Python 3 + Flask
+- **Frontend:** Jinja2 templates (HTML)
+- **Database:** SQLite (`taskshare.db`, created automatically on first run)
+- **Version control:** Git + GitHub
