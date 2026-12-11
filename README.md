@@ -91,3 +91,36 @@ Expectations: Quick to learn, works on her phone, no setup beyond making an acco
 | +------------------+  +------------------+  +------------------+ |
 |                                                                  |
 +------------------------------------------------------------------+
+```mermaid
+flowchart TD
+    A([Open site]) --> B{Logged in?}
+    B -- No --> C[Login page]
+    B -- Yes --> H[Team board]
+
+    C --> D{New user?}
+    D -- Yes --> E[Register]
+    E --> C
+    D -- No --> F[Enter details]
+    F --> G{Valid?}
+    G -- No --> C
+    G -- Yes --> H
+
+    H --> I[Add or edit task]
+    I --> V{Valid input?}
+    V -- No --> W[Show error message]
+    W --> I
+    V -- Yes --> H
+
+    H --> K[Change status]
+    K --> H
+
+    H --> L[Delete task]
+    L --> N{Creator?}
+    N -- Yes --> O[Task deleted]
+    O --> H
+    N -- No --> P[Show message: only the creator can delete]
+    P --> H
+
+    H --> M[Log out]
+    M --> C
+```
