@@ -170,6 +170,17 @@ def validate_task_form(form):
             "assigned_to": assigned_to}
     return data, errors
 
+def get_task_or_none(task_id):
+    """Fetch one task with the usernames of its creator/assignee/editor."""
+    return get_db().execute("""
+        SELECT t.*, c.username AS creator, a.username AS assignee,
+               u.username AS editor
+        FROM tasks t
+        JOIN users c      ON t.created_by  = c.id
+        LEFT JOIN users a ON t.assigned_to = a.id
+        LEFT JOIN users u ON t.updated_by  = u.id
+        WHERE t.id = ?""", (task_id,)).fetchone()
+
 @app.route("/")
 @login_required
 def home():
