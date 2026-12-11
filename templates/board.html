@@ -16,6 +16,25 @@
         <li>Assigned to: {{ task.assignee or 'Nobody yet' }}</li>
         <li>Last changed by {{ task.editor }} on {{ task.updated_at }}</li>
       </ul>
+
+      {# Quick status change without opening the edit page #}
+      <form method="post" action="{{ url_for('update_status', task_id=task.id) }}">
+        <select name="status" aria-label="Move task">
+          {% for s in statuses %}
+            <option {% if s == task.status %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button type="submit">Move</button>
+      </form>
+      <a href="{{ url_for('edit_task', task_id=task.id) }}">Edit</a>
+
+      {# Only the task's creator sees the delete button #}
+      {% if task.created_by == session.user_id %}
+        <form method="post" action="{{ url_for('delete_task', task_id=task.id) }}"
+              onsubmit="return confirm('Delete this task for everyone?');">
+          <button type="submit">Delete</button>
+        </form>
+      {% endif %}
     </article>
   {% else %}
     <p>Nothing here.</p>
