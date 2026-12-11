@@ -63,3 +63,10 @@ Expectations: Quick to learn, works on her phone, no setup beyond making an acco
 | FR5 | Only the creator of a task can delete it |
 | FR6 | The system records who last changed each task and when |
 
+### Non-functional requirements
+| ID | Requirement |
+|---|---|
+| NFR1 | Security: passwords are stored hashed, and pages require login |
+| NFR2 | Reliability: invalid input is rejected with a clear message, never a crash |
+| NFR3 | Usability: a new user can add their first task within a minute |
+| NFR4 | Maintainability: modular, commented code with consistent naming |
