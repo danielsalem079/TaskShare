@@ -133,6 +133,42 @@ def get_all_users():
     return get_db().execute(
         "SELECT id, username FROM users ORDER BY username").fetchall()
 
+def validate_task_form(form):
+    """
+    Check the submitted task form.
+    Returns (clean_data, errors). If errors is empty the data is safe to save.
+    """
+    errors = []
+    title = form.get("title", "").strip()
+    description = form.get("description", "").strip()
+    status = form.get("status", "To do")
+    priority = form.get("priority", "Medium")
+    due_date = form.get("due_date", "").strip() or None
+    assigned_to = form.get("assigned_to") or None
+
+    if not title:
+        errors.append("Give the task a title.")
+    elif len(title) > MAX_TITLE_LENGTH:
+        errors.append(f"Keep the title under {MAX_TITLE_LENGTH} characters.")
+    if status not in VALID_STATUSES:
+        errors.append("Choose a valid status.")
+    if priority not in VALID_PRIORITIES:
+        errors.append("Choose a valid priority.")
+    if due_date:
+        try:
+            datetime.strptime(due_date, "%Y-%m-%d")
+        except ValueError:
+            errors.append("Enter the due date as YYYY-MM-DD.")
+    if assigned_to is not None:
+        user = get_db().execute(
+            "SELECT id FROM users WHERE id = ?", (assigned_to,)).fetchone()
+        if user is None:
+            errors.append("That team member does not exist.")
+
+    data = {"title": title, "description": description, "status": status,
+            "priority": priority, "due_date": due_date,
+            "assigned_to": assigned_to}
+    return data, errors
 
 @app.route("/")
 @login_required
