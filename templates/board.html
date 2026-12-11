@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Team board</h1>
+
+{# One column per status; columns is a dict of status -> list of tasks #}
+{% for status, tasks in columns.items() %}
+<section>
+  <h2>{{ status }} ({{ tasks|length }})</h2>
+  {% for task in tasks %}
+    <article>
+      <h3>{{ task.title }}</h3>
+      {% if task.description %}<p>{{ task.description }}</p>{% endif %}
+      <ul>
+        <li>Priority: {{ task.priority }}</li>
+        {% if task.due_date %}<li>Due: {{ task.due_date }}</li>{% endif %}
+        <li>Assigned to: {{ task.assignee or 'Nobody yet' }}</li>
+        <li>Last changed by {{ task.editor }} on {{ task.updated_at }}</li>
+      </ul>
+    </article>
+  {% else %}
+    <p>Nothing here.</p>
+  {% endfor %}
+</section>
+{% endfor %}
+{% endblock %}
